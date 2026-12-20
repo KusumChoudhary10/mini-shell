@@ -13,20 +13,7 @@ This project is a command-line shell built from scratch using **C++20** on Linux
 | Environment | Ubuntu 24.04 (WSL) |
 | Version Control | Git and GitHub |
 
-## Project Structure
 
-```text
-mini-shell/
-├── include/
-│   └── shell.hpp
-├── src/
-│   ├── main.cpp
-│   └── shell.cpp
-├── tests/
-├── .gitignore
-├── CMakeLists.txt
-└── README.md
-```
 
 ## Build and Run
 
