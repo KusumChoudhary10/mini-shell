@@ -1,9 +1,12 @@
+
 #include "shell.hpp"
+
 #include <iostream>
 #include <string>
 #include <sstream>
 #include <unistd.h>
 #include <cstdlib>
+#include <limits.h>
 
 std::string Shell::readCommand() {
     std::string command;
@@ -12,11 +15,28 @@ std::string Shell::readCommand() {
     return command;
 }
 
+std::string Shell::getCurrentDirectory() {
+    char cwd[PATH_MAX];
+
+    if (getcwd(cwd, sizeof(cwd)) != nullptr) {
+        return std::string(cwd);
+    }
+
+    return "unknown";
+}
+
 void Shell::run() {
     while (true) {
-        std::cout << "mini-shell> " << std::flush;
+
+        // Display current directory
+        std::cout << getCurrentDirectory() << " $ " << std::flush;
 
         std::string command = readCommand();
+
+        if (std::cin.eof()) {
+            std::cout << '\n';
+            break;
+        }
 
         if (command.empty()) {
             continue;

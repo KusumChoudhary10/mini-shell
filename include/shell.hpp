@@ -9,6 +9,7 @@ public:
 
 private:
     std::string readCommand();
+    std::string getCurrentDirectory();
 };
 
 #endif
