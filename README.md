@@ -1,8 +1,8 @@
 # Mini Shell
 
-A simple command-line shell built from scratch using **C++20** on Linux (Ubuntu via WSL).
+This project is a command-line shell built from scratch using **C++20** on Linux (Ubuntu via WSL).
 
-The project focuses on understanding how shells work internally, including command handling, Linux system calls, and process management.
+
 
 ## Tech Stack
 
