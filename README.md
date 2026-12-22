@@ -38,6 +38,7 @@ g++ -std=c++20 -Wall -Wextra -Iinclude src/main.cpp src/shell.cpp -o mini-shell
 | `cd ..` | Navigate to the parent directory |
 | `cd /path` | Navigate to an absolute path |
 | `exit` | Exit the shell |
+| `ls` | list the files in mini-shell |
 
 ## Linux Functions Used
 
@@ -47,6 +48,9 @@ g++ -std=c++20 -Wall -Wextra -Iinclude src/main.cpp src/shell.cpp -o mini-shell
 | `chdir()` | Change the current working directory |
 | `getenv()` | Retrieve environment variables |
 | `perror()` | Display system error messages |
+| `fork()` | creates a child process |
+| `execvp()` | executes the requested program in the child |
+| `waitpid` | makes the parent wait for the child |
 
 ## Project Status
 
