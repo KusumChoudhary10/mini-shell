@@ -7,6 +7,8 @@
 #include <unistd.h>
 #include <cstdlib>
 #include <limits.h>
+#include <sys/wait.h>
+#include <vector>
 
 std::string Shell::readCommand() {
     std::string command;
@@ -25,10 +27,53 @@ std::string Shell::getCurrentDirectory() {
     return "unknown";
 }
 
+void Shell::executeCommand(const std::string& command) {
+
+    std::istringstream input(command);
+
+    std::vector<std::string> arguments;
+    std::string word;
+
+    while (input >> word) {
+        arguments.push_back(word);
+    }
+
+    if (arguments.empty()) {
+        return;
+    }
+
+    std::vector<char*> args;
+
+    for (auto& arg : arguments) {
+        args.push_back(arg.data());
+    }
+
+    args.push_back(nullptr);
+
+    pid_t pid = fork();
+
+    if (pid < 0) {
+        perror("fork");
+        return;
+    }
+
+    if (pid == 0) {
+        execvp(args[0], args.data());
+
+        perror("execvp");
+        _exit(127);
+    }
+
+    int status;
+
+    if (waitpid(pid, &status, 0) == -1) {
+        perror("waitpid");
+    }
+}
+
 void Shell::run() {
     while (true) {
 
-        // Display current directory
         std::cout << getCurrentDirectory() << " $ " << std::flush;
 
         std::string command = readCommand();
@@ -47,7 +92,6 @@ void Shell::run() {
             break;
         }
 
-        // Extract command name and argument
         std::istringstream input(command);
 
         std::string commandName;
@@ -56,7 +100,6 @@ void Shell::run() {
         input >> commandName;
         input >> argument;
 
-        // Handle cd
         if (commandName == "cd") {
 
             if (argument.empty() || argument == "~") {
@@ -77,6 +120,6 @@ void Shell::run() {
             continue;
         }
 
-        std::cout << "You entered: " << command << '\n';
+        executeCommand(command);
     }
 }
