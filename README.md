@@ -39,6 +39,7 @@ g++ -std=c++20 -Wall -Wextra -Iinclude src/main.cpp src/shell.cpp -o mini-shell
 | `cd /path` | Navigate to an absolute path |
 | `exit` | Exit the shell |
 | `ls` | list the files in mini-shell |
+| `ls | wc -l`| output is a count of files in mini-shell|
 
 ## Linux Functions Used
 
@@ -51,6 +52,7 @@ g++ -std=c++20 -Wall -Wextra -Iinclude src/main.cpp src/shell.cpp -o mini-shell
 | `fork()` | creates a child process |
 | `execvp()` | executes the requested program in the child |
 | `waitpid` | makes the parent wait for the child |
+|`pipe()`| creates a communication channel |
 
 ## Project Status
 
