@@ -11,6 +11,7 @@ private:
     std::string readCommand();
     std::string getCurrentDirectory();
     void executeCommand(const std::string& command);
+    void executePipeline(const std::string& command);
 };
 
 #endif
